@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Advanced Expense Tracker (Firebase)</title>
+
+  <!-- Fonts & ChartJS -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- AUTH PANEL -->
+  <div id="auth-panel" class="auth-panel">
+    <div class="auth-card">
+      <h2 id="auth-title">Welcome</h2>
+
+      <div id="signup-fields" class="auth-fields">
+        <input id="auth-name" placeholder="Full Name" class="input-box" />
+      </div>
+
+      <input id="auth-email" placeholder="Email" class="input-box" />
+      <input id="auth-password" type="password" placeholder="Password" class="input-box" />
+
+      <div class="auth-buttons">
+        <button id="btn-signup" class="btn ghost">Sign Up</button>
+        <button id="btn-login" class="btn">Log In</button>
+      </div>
+
+      <p class="muted">Or continue as <a id="guest-link" href="#">Guest</a></p>
+    </div>
+  </div>
+
+  <!-- THEME TOGGLE & USER INFO -->
+  <div class="topbar">
+    <div class="brand">💸 Expense Tracker</div>
+    <div class="top-actions">
+      <div id="user-info" class="user-info hidden">
+        <span id="user-name"></span>
+        <button id="btn-logout" class="btn small">Logout</button>
+      </div>
+      <div class="theme-toggle" onclick="toggleTheme()">🌙</div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div class="container app-container hidden fade-in" id="app">
+    <h1 class="title">Advanced Expense Tracker</h1>
+
+    <div class="input-group slide-up">
+      <input id="name" placeholder="Expense Name" class="input-box" />
+      <input id="amount" placeholder="Amount (₹)" type="number" class="input-box" />
+      <input id="category" placeholder="Category (Food, Travel, etc.)" class="input-box" />
+      <input id="date" type="date" class="input-box" />
+
+      <div class="row">
+        <button id="add" class="btn">Add Expense</button>
+        <button id="downloadCSV" class="btn csv-btn">⬇ Download CSV</button>
+      </div>
+    </div>
+
+    <h2 class="total fade-in">Total Spent: <span id="total">₹0</span></h2>
+
+    <!-- Filters -->
+    <div class="filters">
+      <select id="filterCategory" class="filter-box">
+        <option value="All">All Categories</option>
+      </select>
+
+      <input type="date" id="filterDate" class="filter-box" />
+      <button class="btn filter-btn" id="btn-apply">Apply Filters</button>
+      <button class="btn filter-btn reset" id="btn-reset">Submit</button>
+    </div>
+
+    <!-- Chart Section -->
+    <div class="charts">
+      <canvas id="pieChart" height="160"></canvas>
+      <canvas id="barChart" height="160"></canvas>
+    </div>
+
+    <div id="list" class="list"></div>
+
+    <footer class="muted small">Data saved to your Firebase account (private to you).</footer>
+  </div>
+
+  <!-- Firebase App (module) and app logic -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>
